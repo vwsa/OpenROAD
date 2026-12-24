@@ -17,6 +17,11 @@ proc report_check_ip { master_name } {
 # Without any Liberty loaded, the Liberty checks are skipped.
 report_check_ip lef_lib_cell_missing
 
+# A library without pg_pin groups should pass on its own and must not
+# hide supply errors in another library defining the same macro.
+read_liberty check_ip_liberty_pins.no_pg.lib
+report_check_ip lef_lib_supply_mismatch
+
 read_liberty check_ip_liberty_pins.lib
 
 report_check_ip lef_lib_pins_match
