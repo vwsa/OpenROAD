@@ -125,6 +125,15 @@ library (check_ip_liberty_pins) {
     }
   }
 
+  cell (lef_lib_voltage_only) {
+    area : 1;
+    pg_pin (VDD) {
+      voltage_name : VDD;
+    }
+    pin (VSS) {
+    }
+  }
+
   cell (lef_lib_supply_mismatch) {
     area : 1;
     pg_pin (VDD) {

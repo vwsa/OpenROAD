@@ -148,8 +148,10 @@ static bool checkLibertySupplyPin(const odb::dbMTerm* mterm,
   const odb::dbSigType sig_type = mterm->getSigType();
   if (port == nullptr || !port->isPwrGnd()) {
     const char* reason = "missing pg_pin";
-    if (port != nullptr) {
-      reason = port->direction()->isUnknown() ? "pg_pin missing pg_type"
+    if (port != nullptr && !port->voltageName().empty()) {
+      reason = "pg_pin missing pg_type";
+    } else if (port != nullptr) {
+      reason = port->direction()->isUnknown() ? "cannot determine pin type"
                                               : "signal pin instead of pg_pin";
     }
     logger->warn(utl::CHK,

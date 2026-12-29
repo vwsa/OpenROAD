@@ -31,5 +31,7 @@ report_check_ip lef_lib_cell_missing
 report_check_ip lef_lib_direction_mismatch
 report_check_ip lef_lib_area_mismatch
 report_check_ip lef_lib_no_timing
+# Only VDD's voltage_name identifies supply data. VSS has no direction.
+report_check_ip lef_lib_voltage_only
 read_liberty check_ip_liberty_pins.good.lib
 report_check_ip lef_lib_supply_mismatch
