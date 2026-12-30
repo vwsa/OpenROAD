@@ -1,0 +1,148 @@
+VERSION 5.8 ;
+BUSBITCHARS "[]" ;
+DIVIDERCHAR "/" ;
+
+UNITS
+  DATABASE MICRONS 1000 ;
+END UNITS
+
+MANUFACTURINGGRID 0.005 ;
+
+LAYER M1
+  TYPE ROUTING ;
+  DIRECTION HORIZONTAL ;
+  PITCH 0.2 ;
+  WIDTH 0.1 ;
+END M1
+
+LAYER V12
+  TYPE CUT ;
+END V12
+
+LAYER M2
+  TYPE ROUTING ;
+  DIRECTION VERTICAL ;
+  PITCH 0.2 ;
+  WIDTH 0.1 ;
+END M2
+
+LAYER V23
+  TYPE CUT ;
+END V23
+
+LAYER M3
+  TYPE ROUTING ;
+  DIRECTION HORIZONTAL ;
+  PITCH 0.2 ;
+  WIDTH 0.1 ;
+END M3
+
+# M3 is the last routing layer, even with another layer above it.
+LAYER OVERLAP
+  TYPE OVERLAP ;
+END OVERLAP
+
+MACRO blocked_top
+  CLASS BLOCK ;
+  SIZE 10 BY 10 ;
+  PIN VDD
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER M3 ;
+      RECT 1 1 2 2 ;
+    END
+  END VDD
+  PIN VSS
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER M3 ;
+      RECT 3 1 4 2 ;
+    END
+  END VSS
+  PIN A
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAMODEL OXIDE1 ;
+    PORT
+      LAYER M3 ;
+      RECT 5 1 6 2 ;
+    END
+  END A
+  OBS
+    LAYER M2 ;
+    RECT 0 0 10 10 ;
+    LAYER M3 ;
+    RECT 0 0 10 10 ;
+  END
+END blocked_top
+
+MACRO blocked_bottom
+  CLASS BLOCK ;
+  SIZE 10 BY 10 ;
+  PIN VDD
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER M1 ;
+      RECT 7 1 8 2 ;
+    END
+  END VDD
+  OBS
+    LAYER M1 ;
+    RECT 0 0 10 10 ;
+    LAYER M2 ;
+    RECT 0 0 10 10 ;
+  END
+END blocked_bottom
+
+# M2 is open on the left, M3 in the middle. All layers are blocked on the right.
+MACRO accessible_pins
+  CLASS BLOCK ;
+  SIZE 10 BY 10 ;
+  PIN VDD_FROM_BELOW
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER M3 ;
+      RECT 1 1 2 2 ;
+    END
+  END VDD_FROM_BELOW
+  PIN VSS_FROM_ABOVE
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER M2 ;
+      RECT 4 1 5 2 ;
+    END
+  END VSS_FROM_ABOVE
+  PIN VDD_EDGE
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER M3 ;
+      RECT 9 1 10 2 ;
+    END
+  END VDD_EDGE
+  PIN VSS_MULTI
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER M3 ;
+      RECT 7 4 8 5 ;
+      RECT 4 4 5 5 ;
+    END
+  END VSS_MULTI
+  OBS
+    LAYER M1 ;
+    RECT 0 0 10 10 ;
+    LAYER M2 ;
+    RECT 3 0 10 10 ;
+    LAYER M3 ;
+    RECT 0 0 3 10 ;
+    RECT 6 0 10 10 ;
+  END
+END accessible_pins
+
+END LIBRARY

@@ -38,6 +38,7 @@ ALL_TESTS = [
     "check_ip_liberty_pins",
     "check_ip_liberty_pins_reversed",
     "check_ip_multilayer_alignment",
+    "check_ip_pin_accessibility",
     "clock_pin",
     "constant1",
     "dont_touch_attr",
