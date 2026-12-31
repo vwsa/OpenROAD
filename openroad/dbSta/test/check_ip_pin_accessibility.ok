@@ -1,0 +1,10 @@
+[INFO ODB-0227] LEF file: check_ip_pin_accessibility.lef, created 6 layers, 3 library cells
+[WARNING CHK-0040] Power pin blocked_top/VDD has no accessible edge on any shape
+[WARNING CHK-0040] Power pin blocked_top/VSS has no accessible edge on any shape
+[WARNING CHK-0040] Signal pin blocked_top/A has no accessible edge on any shape
+[ERROR CHK-0003] IP Check failed with 3 warnings
+check_ip blocked_top: FAIL
+[WARNING CHK-0040] Power pin blocked_bottom/VDD has no accessible edge on any shape
+[ERROR CHK-0003] IP Check failed with 1 warnings
+check_ip blocked_bottom: FAIL
+check_ip accessible_pins: PASS
